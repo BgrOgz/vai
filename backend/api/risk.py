@@ -2,6 +2,7 @@
 Risk Entry API endpoints.
 """
 import json
+import aiosqlite
 from fastapi import APIRouter, HTTPException
 from models.schemas import (
     ExtractRiskRequest, ExtractRiskResponse,
@@ -12,7 +13,7 @@ from models.schemas import (
 from core.extractor import extract_risk_from_transcript
 from core.scorer import calculate_risk
 from core.retrieval import retrieve_controls
-from db.database import get_db
+from db.database import DB_PATH
 from db.crud import save_record, get_all_records
 
 router = APIRouter(prefix="/api", tags=["risk"])
@@ -55,22 +56,22 @@ async def retrieve_controls_endpoint(req: RetrieveControlsRequest):
 @router.post("/save-risk-row", response_model=SaveRiskRowResponse)
 async def save_risk_row(req: SaveRiskRowRequest):
     """Risk kaydını veritabanına kaydet."""
-    db = await get_db()
-    try:
+    # BUG FIX 3: async context manager ile bağlantı her koşulda güvenli kapatılır
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
         record_id = await save_record(db, req)
         return SaveRiskRowResponse(
             id=record_id,
             message=f"Risk kaydı başarıyla oluşturuldu. ID: {record_id}",
         )
-    finally:
-        await db.close()
 
 
 @router.get("/risk-records")
 async def get_risk_records():
     """Tüm risk kayıtlarını listele."""
-    db = await get_db()
-    try:
+    # BUG FIX 3: async context manager ile bağlantı her koşulda güvenli kapatılır
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
         records = await get_all_records(db)
         # controls_json alanını parse et
         for r in records:
@@ -81,8 +82,6 @@ async def get_risk_records():
             except Exception:
                 pass
         return {"records": records, "total": len(records)}
-    finally:
-        await db.close()
 
 
 @router.post("/full-risk-pipeline")

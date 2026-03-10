@@ -2,10 +2,11 @@
 Worker Safety API endpoints.
 """
 import json
+import aiosqlite
 from fastapi import APIRouter, Query, HTTPException
 from models.schemas import JobPrecautionsResponse, WorkContext
 from core.retrieval import retrieve_controls
-from db.database import get_db
+from db.database import DB_PATH
 from db.crud import search_records_by_activity
 
 router = APIRouter(prefix="/api", tags=["worker"])
@@ -19,11 +20,12 @@ async def get_job_precautions(
     İşçinin iş tanımına göre risk kayıtlarını ara ve önlemleri döndür.
     Önce DB'de arar, bulamazsa retrieval engine'i kullanır.
     """
-    db = await get_db()
-    try:
+    # BUG FIX 3: async context manager ile bağlantı her koşulda güvenli kapatılır
+    async with aiosqlite.connect(DB_PATH) as db:
+        db.row_factory = aiosqlite.Row
         # 1. DB'de ara
         db_records = await search_records_by_activity(db, activity)
-        
+
         main_risks: list[str] = []
         precautions: list[str] = []
         required_ppe: list[str] = []
@@ -36,7 +38,7 @@ async def get_job_precautions(
             for rec in db_records[:3]:
                 if rec.get("hazard_normalized"):
                     main_risks.append(rec["hazard_normalized"])
-                
+
                 try:
                     controls = json.loads(rec.get("controls_json", "[]"))
                     for ctrl in controls:
@@ -86,8 +88,6 @@ async def get_job_precautions(
             confidence=round(confidence, 2),
             review_note=review_note,
         )
-    finally:
-        await db.close()
 
 
 def _infer_context_from_activity(activity: str) -> WorkContext:

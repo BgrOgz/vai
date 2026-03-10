@@ -12,6 +12,12 @@ _controls_cache: list[dict] | None = None
 def _load_controls() -> list[dict]:
     global _controls_cache
     if _controls_cache is None:
+        # BUG FIX 9: Eksik dosya için açıklayıcı hata mesajı
+        if not _SOURCES_PATH.exists():
+            raise FileNotFoundError(
+                f"Kontrol veritabanı bulunamadı: {_SOURCES_PATH}. "
+                "'sources/isg_controls.json' dosyasının var olduğundan emin olun."
+            )
         with open(_SOURCES_PATH, "r", encoding="utf-8") as f:
             _controls_cache = json.load(f)
     return _controls_cache

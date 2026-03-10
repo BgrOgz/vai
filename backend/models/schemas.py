@@ -45,7 +45,8 @@ class WorkContext(BaseModel):
 class ControlAction(BaseModel):
     text: str
     type: ControlType
-    source_refs: List[str] = []
+    # BUG FIX 7: Mutable default yerine Field(default_factory=list) kullan
+    source_refs: List[str] = Field(default_factory=list)
 
 
 # ─────────────────────────────────────────────

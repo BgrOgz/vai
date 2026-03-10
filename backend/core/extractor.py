@@ -2,9 +2,12 @@
 Groq LLM kullanarak ham Türkçe transkripti yapılandırılmış risk girdisine dönüştürür.
 """
 import json
-from groq import Groq
+import logging
+from groq import AsyncGroq
 from config import get_settings
 from models.schemas import WorkContext, ExtractRiskResponse
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """You are an expert in occupational health and safety (OHS/ISG).
 Your task is to extract structured risk information from a Turkish speech transcript.
@@ -47,9 +50,10 @@ async def extract_risk_from_transcript(
     if not settings.groq_api_key or settings.groq_api_key == "your_groq_api_key_here":
         return _mock_extraction(transcript)
 
-    client = Groq(api_key=settings.groq_api_key)
-    
-    response = client.chat.completions.create(
+    # BUG FIX 1: Groq → AsyncGroq kullanılarak await ile çağrılıyor
+    client = AsyncGroq(api_key=settings.groq_api_key)
+
+    response = await client.chat.completions.create(
         model="llama-3.1-8b-instant",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -61,14 +65,24 @@ async def extract_risk_from_transcript(
     )
 
     raw = response.choices[0].message.content
-    data = json.loads(raw)
 
-    return ExtractRiskResponse(
-        job_activity_normalized=data.get("job_activity_normalized", "unspecified activity"),
-        hazard_normalized=data.get("hazard_normalized", "unspecified hazard"),
-        work_context=WorkContext(**data.get("work_context", {})),
-        confidence=float(data.get("confidence", 0.75)),
-    )
+    # BUG FIX 8: LLM parse hatalarını logla, sessizce maskeleme
+    try:
+        data = json.loads(raw)
+    except (json.JSONDecodeError, ValueError) as exc:
+        logger.error("LLM yanıtı JSON olarak ayrıştırılamadı: %s | Ham yanıt: %s", exc, raw)
+        return _mock_extraction(transcript)
+
+    try:
+        return ExtractRiskResponse(
+            job_activity_normalized=data.get("job_activity_normalized", "unspecified activity"),
+            hazard_normalized=data.get("hazard_normalized", "unspecified hazard"),
+            work_context=WorkContext(**data.get("work_context", {})),
+            confidence=float(data.get("confidence", 0.75)),
+        )
+    except Exception as exc:
+        logger.error("ExtractRiskResponse oluşturulamadı: %s | Veri: %s", exc, data)
+        return _mock_extraction(transcript)
 
 
 def _mock_extraction(transcript: str) -> ExtractRiskResponse:

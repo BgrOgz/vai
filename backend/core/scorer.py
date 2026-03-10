@@ -7,7 +7,7 @@ Risk Score eşikleri (PDF'den):
   1          → acceptable
   2-6        → acceptable_review
   8-12       → tolerable_periodic (ALARP)
-  15-20      → tolerable_continuous
+  15-24      → tolerable_continuous (BUG FIX 4: 25 intolerable olduğundan üst sınır 24)
   25         → intolerable
 """
 from models.schemas import WorkContext, RiskCategory, ScoreRiskResponse
@@ -97,6 +97,8 @@ REVIEW_REQUIRED_HAZARDS = {
 # Risk kategori eşiği
 # ─────────────────────────────────────────────
 
+# BUG FIX 4: Skor eşikleri PDF ile hizalandı.
+# Maksimum skor = 5×5 = 25. 25 'intolerable', 15-24 arası 'tolerable_continuous'.
 def score_to_category(score: int) -> RiskCategory:
     if score == 1:
         return RiskCategory.acceptable
@@ -104,9 +106,9 @@ def score_to_category(score: int) -> RiskCategory:
         return RiskCategory.acceptable_review
     elif score <= 12:
         return RiskCategory.tolerable_periodic
-    elif score <= 20:
+    elif score <= 24:
         return RiskCategory.tolerable_continuous
-    else:
+    else:  # 25 (5x5 maksimum)
         return RiskCategory.intolerable
 
 

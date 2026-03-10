@@ -15,7 +15,8 @@ let currentRecordingTarget = null; // 'risk' | 'worker'
 // ─────────────────────────────────────────────────────────
 // Tab switching
 // ─────────────────────────────────────────────────────────
-function switchTab(name) {
+// BUG FIX 5: Implicit global `event` yerine explicit parametre — Firefox ve strict mode uyumlu
+function switchTab(name, event) {
     document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
     document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
     document.getElementById(`tab-${name}`).classList.remove("hidden");
@@ -94,16 +95,47 @@ function stopRecording() {
     }
 }
 
-function handleRecordingComplete(target) {
-    // Gerçek bir uygulamada ses, Whisper veya Vapi ile STT'ye gönderilir.
-    // Şimdi için kullanıcıya sesinin alındığını söyle ve manuel metin ile devam et.
+async function handleRecordingComplete(target) {
     const status = document.getElementById(`rec-status-${target}`);
-    status.textContent = "✓ Ses alındı. Transkripsiyon için manuel metin kutusu kullanın (STT entegrasyonu için VAPI gerekiyor).";
+    status.textContent = "Ses işleniyor (STT)...";
 
-    if (target === "risk") {
-        document.getElementById("transcript-input").focus();
-    } else {
-        document.getElementById("worker-activity-input").focus();
+    if (audioChunks.length === 0) {
+        status.textContent = "Hata: Ses kaydedilemedi.";
+        return;
+    }
+
+    const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+    const formData = new FormData();
+    formData.append("file", audioBlob, "audio.webm");
+
+    try {
+        const res = await fetch(`${API_BASE}/api/transcribe`, {
+            method: "POST",
+            body: formData,
+        });
+
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        
+        status.textContent = "✓ Ses başarıyla metne çevrildi.";
+
+        if (target === "risk") {
+            const input = document.getElementById("transcript-input");
+            input.value = data.text;
+            // Optionally auto-submit: submitRiskEntry();
+        } else {
+            const input = document.getElementById("worker-activity-input");
+            input.value = data.text;
+            // Optionally auto-submit: submitWorkerQuery();
+        }
+    } catch (err) {
+        console.error("Transcription error:", err);
+        status.textContent = "✗ Ses çevirisi başarısız oldu. Manuel giriş yapın.";
+        if (target === "risk") {
+            document.getElementById("transcript-input").focus();
+        } else {
+            document.getElementById("worker-activity-input").focus();
+        }
     }
 }
 
@@ -225,7 +257,8 @@ async function saveRecord() {
             site_id: "default",
             created_by: "isg_specialist",
             job_activity_raw: transcript,
-            hazard_raw: transcript,
+            // BUG FIX 6: hazard_raw tramskript değil gerçek hazard değeri olmalı
+            hazard_raw: extracted.hazard_normalized,
             job_activity_normalized: extracted.job_activity_normalized,
             hazard_normalized: extracted.hazard_normalized,
             work_context: extracted.work_context,
