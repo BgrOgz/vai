@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISG Voice Agent</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>ISG Voice Agent</span>
+        </div>
+        <div id="api-status" class="api-badge checking">Bağlantı kontrol ediliyor…</div>
+    </div>
+</header>
+
+<div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('risk-entry')">📋 Risk Girişi</button>
+    <button class="tab-btn" onclick="switchTab('worker-safety')">👷 İşçi Güvenlik Sorgusu</button>
+    <button class="tab-btn" onclick="switchTab('records')">📊 Kayıtlı Riskler</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 1: RISK ENTRY -->
+<div id="tab-risk-entry" class="tab-content active">
+    <div class="container">
+        <div class="card">
+            <h2>Risk Girişi</h2>
+            <p class="hint">Mikrofona tıklayın ve "İş faaliyeti nedir?" ile "Hazard nedir?" bilgilerini Türkçe olarak söyleyin.</p>
+
+            <div class="mic-area">
+                <button id="mic-risk" class="mic-btn" onclick="toggleRecord('risk')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                </button>
+                <p id="rec-status-risk" class="rec-status">Kayıt için tıklayın</p>
+            </div>
+
+            <div class="field-group">
+                <label>veya manuel giriş yapın:</label>
+                <textarea id="transcript-input" rows="3" placeholder="Örn: Çatı kenarında panel montajı yapacağız, düşme riski var."></textarea>
+            </div>
+
+            <button class="btn-primary" onclick="submitRiskEntry()">
+                🔍 Analiz Et
+            </button>
+        </div>
+
+        <!-- Preview Card -->
+        <div id="preview-card" class="card preview-card hidden">
+            <h2>Risk Önizleme</h2>
+            <div id="preview-content"></div>
+            <div class="action-row">
+                <button class="btn-success" onclick="saveRecord()">✅ Onayla ve Kaydet</button>
+                <button class="btn-danger" onclick="discardRecord()">🗑️ İptal Et</button>
+            </div>
+        </div>
+
+        <div id="save-success" class="alert success hidden">
+            ✅ Risk kaydı başarıyla oluşturuldu!
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 2: WORKER SAFETY -->
+<div id="tab-worker-safety" class="tab-content hidden">
+    <div class="container">
+        <div class="card">
+            <h2>İşçi Güvenlik Sorgusu</h2>
+            <p class="hint">Yapacağınız işi söyleyin veya yazın. Sistem size gerekli önlemleri getirecek.</p>
+
+            <div class="mic-area">
+                <button id="mic-worker" class="mic-btn" onclick="toggleRecord('worker')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                </button>
+                <p id="rec-status-worker" class="rec-status">Kayıt için tıklayın</p>
+            </div>
+
+            <div class="field-group">
+                <label>veya manuel giriş:</label>
+                <input type="text" id="worker-activity-input" placeholder="Örn: çatı kenarında çalışma, elektrik panosu bakımı…" />
+            </div>
+
+            <button class="btn-primary" onclick="submitWorkerQuery()">
+                🔍 Önlemleri Getir
+            </button>
+        </div>
+
+        <div id="worker-result" class="card hidden">
+            <div id="worker-result-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 3: RECORDS -->
+<div id="tab-records" class="tab-content hidden">
+    <div class="container">
+        <div class="card">
+            <div class="records-header">
+                <h2>Kayıtlı Riskler</h2>
+                <button class="btn-small" onclick="loadRecords()">🔄 Yenile</button>
+            </div>
+            <div id="records-table-wrap">
+                <p class="hint">Kayıtları görmek için 'Yenile' butonuna tıklayın.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p>İşleniyor…</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

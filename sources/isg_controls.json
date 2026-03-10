@@ -1,0 +1,268 @@
+[
+  {
+    "id": "ctrl_001",
+    "tags": ["working_at_height", "fall", "scaffolding"],
+    "text": "Kenar koruma sistemi (bariyer, güvenlik ağı) kurulmadan çalışma başlatılmamalıdır.",
+    "type": "engineering",
+    "regulation": "Madde 43-51, İnşaat İSG Yönetmeliği"
+  },
+  {
+    "id": "ctrl_002",
+    "tags": ["working_at_height", "fall"],
+    "text": "Tam vücut emniyet kemeri ve yaşam hattı (lifeline) kullanılmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN 361, Madde 28"
+  },
+  {
+    "id": "ctrl_003",
+    "tags": ["working_at_height", "fall"],
+    "text": "Çalışma platformu en az 60 cm genişliğinde, kayma önleyici yüzeyli olmalıdır.",
+    "type": "engineering",
+    "regulation": "Madde 43, İnşaat İSG Yönetmeliği"
+  },
+  {
+    "id": "ctrl_004",
+    "tags": ["working_at_height", "fall", "scaffolding"],
+    "text": "Çalışmadan önce iskele/platform sertifikalı bir kişi tarafından kontrol edilmeli ve çalışmaya uygun etiketi yapıştırılmalıdır.",
+    "type": "administrative",
+    "regulation": "Madde 44-45"
+  },
+  {
+    "id": "ctrl_005",
+    "tags": ["working_at_height", "fall"],
+    "text": "Alt çalışma bölgesi bariyer ve ikaz bandı ile kapatılmalı, yetkisiz kişilerin girişi engellenmelidir.",
+    "type": "engineering",
+    "regulation": "Madde 46"
+  },
+  {
+    "id": "ctrl_006",
+    "tags": ["working_at_height"],
+    "text": "Yüksekte çalışma izni (permit to work) alınmadan işe başlanmamalıdır.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun Madde 10"
+  },
+  {
+    "id": "ctrl_007",
+    "tags": ["electrical", "electric_shock"],
+    "text": "Enerjili sistemlere dokunmadan önce Kilitleme/Etiketleme (LOTO) prosedürü uygulanmalıdır.",
+    "type": "administrative",
+    "regulation": "Elektrik İç Tesisleri Yönetmeliği Madde 5"
+  },
+  {
+    "id": "ctrl_008",
+    "tags": ["electrical", "electric_shock"],
+    "text": "Kaçak akım rölesi (RCD/RCCB) tüm elektrikli ekipmanlarda kullanılmalıdır.",
+    "type": "engineering",
+    "regulation": "TS HD 60364-4-41"
+  },
+  {
+    "id": "ctrl_009",
+    "tags": ["electrical"],
+    "text": "Elektrik çalışmalarında yalnızca yetkili/sertifikalı elektrikçiler görev alabilir.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun Madde 17"
+  },
+  {
+    "id": "ctrl_010",
+    "tags": ["electrical"],
+    "text": "Elektrikli el aletleri çalışmadan önce görsel kontrol ile denetlenmeli ve hasarlı ekipman kullanılmamalıdır.",
+    "type": "administrative",
+    "regulation": "Elektrik İç Tesisleri Yönetmeliği"
+  },
+  {
+    "id": "ctrl_011",
+    "tags": ["electrical"],
+    "text": "Dielektrik eldiven, yüz siperi ve yalıtımlı alet kullanılmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN 60903"
+  },
+  {
+    "id": "ctrl_012",
+    "tags": ["excavation", "fall", "collapse"],
+    "text": "Kazı derinliği 1.5 m'yi geçtiğinde iksa (shoring) sistemi kurulmalıdır.",
+    "type": "engineering",
+    "regulation": "Madde 32-37, İnşaat İSG Yönetmeliği"
+  },
+  {
+    "id": "ctrl_013",
+    "tags": ["excavation", "collapse"],
+    "text": "Kazı kenarlarına yük yığılmamalı; kazıdan çıkan malzeme kenar mesafesinden uzakta depolanmalıdır.",
+    "type": "administrative",
+    "regulation": "Madde 33"
+  },
+  {
+    "id": "ctrl_014",
+    "tags": ["excavation"],
+    "text": "Kazı bölgelerine güvenlik bariyerleri ve uyarı levhaları yerleştirilmelidir.",
+    "type": "engineering",
+    "regulation": "Madde 34"
+  },
+  {
+    "id": "ctrl_015",
+    "tags": ["excavation"],
+    "text": "İstinat sistemi kullanılmadan önce jeoteknik uzmanı tarafından zemin etüdü yapılmalıdır.",
+    "type": "administrative",
+    "regulation": "Madde 32"
+  },
+  {
+    "id": "ctrl_016",
+    "tags": ["lifting", "struck_by"],
+    "text": "Kaldırma operasyonları sertifikalı vinç operatörü ve sinyalci eşliğinde gerçekleştirilmelidir.",
+    "type": "administrative",
+    "regulation": "İş Ekipmanları Kullanımı Yönetmeliği Madde 5"
+  },
+  {
+    "id": "ctrl_017",
+    "tags": ["lifting", "struck_by"],
+    "text": "Vinç altı ve yük taşıma güzergahı insanlardan arındırılmalıdır.",
+    "type": "administrative",
+    "regulation": "İş Ekipmanları Yönetmeliği"
+  },
+  {
+    "id": "ctrl_018",
+    "tags": ["lifting"],
+    "text": "Kaldırma ekipmanlarının SWL (Güvenli Çalışma Yükü) etiketi kontrol edilmeli, aşıma izin verilmemelidir.",
+    "type": "administrative",
+    "regulation": "TS EN 13155"
+  },
+  {
+    "id": "ctrl_019",
+    "tags": ["lifting"],
+    "text": "Kaldırma öncesi kanca, sapan ve zincirler hasara karşı kontrol edilmelidir.",
+    "type": "administrative",
+    "regulation": "İş Ekipmanları Yönetmeliği Madde 12"
+  },
+  {
+    "id": "ctrl_020",
+    "tags": ["welding", "hot_work", "fire", "burn"],
+    "text": "Sıcak iş iznini (hot work permit) almadan kaynak veya kesme işlemi yapılmamalıdır.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun Madde 10"
+  },
+  {
+    "id": "ctrl_021",
+    "tags": ["welding", "hot_work", "fire"],
+    "text": "Çalışma alanı 11 m yarıçap içinde yanıcı malzemeler temizlenmeli veya örtülmelidir.",
+    "type": "engineering",
+    "regulation": "Yangın Yönetmeliği"
+  },
+  {
+    "id": "ctrl_022",
+    "tags": ["welding", "hot_work"],
+    "text": "Kaynak maskesi, yanmaz eldiven ve koruyucu önlük kullanılmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN 175, TS EN ISO 11611"
+  },
+  {
+    "id": "ctrl_023",
+    "tags": ["welding", "hot_work", "fire"],
+    "text": "Yangın söndürücü (CO2 veya ABC türü) çalışma alanında hazır bulundurulmalıdır.",
+    "type": "engineering",
+    "regulation": "Yangın Önleme ve Söndürme Yönetmeliği"
+  },
+  {
+    "id": "ctrl_024",
+    "tags": ["confined_space", "asphyxiation"],
+    "text": "Kapalı alana girmeden önce hava testi yapılmalı (oksijen, patlayıcı gaz, toksik gaz ölçümü).",
+    "type": "engineering",
+    "regulation": "Madde 25, Tehlikeli Kimyasallar Yönetmeliği"
+  },
+  {
+    "id": "ctrl_025",
+    "tags": ["confined_space", "asphyxiation"],
+    "text": "Kapalı alan çalışmasında gözetçi (attendant) sürekli dışarıda beklemeli ve iletişim sağlanmalıdır.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun Madde 10"
+  },
+  {
+    "id": "ctrl_026",
+    "tags": ["confined_space"],
+    "text": "Kapalı alan girişi öncesi LOTO uygulanmalı ve gerekli kapalı alan girişi izni alınmalıdır.",
+    "type": "administrative",
+    "regulation": "İş Ekipmanları Kullanımı Yönetmeliği"
+  },
+  {
+    "id": "ctrl_027",
+    "tags": ["confined_space"],
+    "text": "Kapalı alanda çalışan personel, acil durumda çekilmeyi sağlayan kurtarma halatı ile donatılmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN 1497"
+  },
+  {
+    "id": "ctrl_028",
+    "tags": ["slip_trip", "housekeeping"],
+    "text": "Çalışma alanı sürekli temiz tutulmalı; malzeme ve kablolar geçiş yollarından uzaklaştırılmalıdır.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun"
+  },
+  {
+    "id": "ctrl_029",
+    "tags": ["slip_trip"],
+    "text": "Kaymaz taban yüzeyi veya kaymaz ayakkabı (S1/S3) kullanılmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN ISO 20345"
+  },
+  {
+    "id": "ctrl_030",
+    "tags": ["general", "housekeeping"],
+    "text": "Tüm çalışanlar işe başlamadan önce toolbox talk (saha brifingi) yapmalıdır.",
+    "type": "administrative",
+    "regulation": "6331 Sayılı Kanun Madde 17"
+  },
+  {
+    "id": "ctrl_031",
+    "tags": ["general"],
+    "text": "Kişisel Koruyucu Donanım (KKD) — baret, yüksek görünürlüklü yelek ve güvenlik ayakkabısı — tüm sahada zorunludur.",
+    "type": "ppe",
+    "regulation": "KKD Kullanımı Yönetmeliği"
+  },
+  {
+    "id": "ctrl_032",
+    "tags": ["general"],
+    "text": "İlk yardım kiti ve acil iletişim numaraları çalışma bölgesinde hazır olmalıdır.",
+    "type": "administrative",
+    "regulation": "İlk Yardım Yönetmeliği"
+  },
+  {
+    "id": "ctrl_033",
+    "tags": ["general", "housekeeping"],
+    "text": "Çalışma alanına yetkisiz kişilerin girişi bariyer ve uyarı levhaları ile engellenmelidir.",
+    "type": "engineering",
+    "regulation": "6331 Sayılı Kanun"
+  },
+  {
+    "id": "ctrl_034",
+    "tags": ["struck_by", "falling"],
+    "text": "Gerekli alanlarda tüm çalışanlar sert baret (EN 397) kullanmalıdır.",
+    "type": "ppe",
+    "regulation": "TS EN 397"
+  },
+  {
+    "id": "ctrl_035",
+    "tags": ["working_at_height", "scaffolding"],
+    "text": "İskele kurulumu ve söküm yalnızca yetkili iskele ekibi tarafından yapılmalıdır.",
+    "type": "administrative",
+    "regulation": "Madde 47, İnşaat İSG Yönetmeliği"
+  },
+  {
+    "id": "ctrl_036",
+    "tags": ["excavation", "fall"],
+    "text": "Hendek veya kazı etrafına koruyucu bariyerler ve gece için reflektörlü ikaz levhaları konulmalıdır.",
+    "type": "engineering",
+    "regulation": "Madde 34"
+  },
+  {
+    "id": "ctrl_037",
+    "tags": ["electrical"],
+    "text": "Çalışma bitiminde devre kumanda panoları kilitlenmeli ve 'Çalışılıyor' etiketi yapıştırılmalıdır.",
+    "type": "administrative",
+    "regulation": "Elektrik İç Tesisleri Yönetmeliği"
+  },
+  {
+    "id": "ctrl_038",
+    "tags": ["lifting", "struck_by"],
+    "text": "Kaldırma operasyonu sırasında rüzgar hızı 12 m/s'yi aştığında operasyon durdurulmalıdır.",
+    "type": "administrative",
+    "regulation": "TS EN 13000"
+  }
+]
